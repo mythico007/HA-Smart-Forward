@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SmartForward",
+        "description": "Wähle den Präsenz-Tracker des Smartphones und den Switch der Rufumleitung.",
+        "data": {
+          "tracker_entity": "Präsenz-Tracker",
+          "target_entity": "Rufumleitungs-Switch"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Dieser Rufumleitungs-Switch ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SmartForward-Optionen",
+        "description": "Wenn eine VPN-IP eingetragen ist, steuert sie Automatik: erreichbar schaltet die Rufumleitung ein, bestätigt nicht erreichbar schaltet sie aus. Home Assistant muss die Adresse erreichen können.",
+        "data": {
+          "arrival_delay": "Verzögerung bei Ankunft (Sekunden)",
+          "away_delay": "Verzögerung bei Abwesenheit (Sekunden)",
+          "startup_grace": "Startverzögerung (Sekunden)",
+          "reconcile_interval": "Abgleichintervall (Sekunden)",
+          "max_attempts": "Maximale Synchronisierungsversuche",
+          "vpn_ip": "Zu prüfende VPN-IP-Adresse (optional)",
+          "vpn_poll_interval": "Ping-Intervall für VPN-IP (Sekunden)",
+          "vpn_failure_threshold": "Fehlende Antworten bis zur Einstufung als nicht erreichbar",
+          "mode": "Anfänglicher Betriebsmodus"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Bitte gib eine gültige IPv4- oder IPv6-Adresse ein."
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatik",
+          "force_on": "Erzwungen Ein",
+          "force_off": "Erzwungen Aus"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatik"
+      }
+    },
+    "button": {
+      "sync": {
+        "name": "Synchronisieren"
+      }
+    },
+    "binary_sensor": {
+      "presence": {
+        "name": "Anwesenheit"
+      },
+      "synchronized": {
+        "name": "Synchronisiert"
+      }
+    },
+    "device_tracker": {
+      "vpn_ip_tracker": {
+        "name": "VPN-IP-Tracker"
+      }
+    },
+    "sensor": {
+      "presence_state": {
+        "name": "Präsenzstatus"
+      },
+      "decision": {
+        "name": "Entscheidung"
+      },
+      "last_reason": {
+        "name": "Letzter Grund"
+      },
+      "last_success": {
+        "name": "Letzter Erfolg"
+      },
+      "last_error": {
+        "name": "Letzter Fehler"
+      },
+      "retry_count": {
+        "name": "Wiederholungszähler"
+      },
+      "vpn_ip_error": {
+        "name": "VPN-IP-Pingfehler"
+      }
+    }
+  }
+}

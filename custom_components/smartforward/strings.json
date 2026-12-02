@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SmartForward",
+        "description": "Choose the smartphone presence tracker and the call-forwarding switch.",
+        "data": {
+          "tracker_entity": "Presence tracker",
+          "target_entity": "Call-forwarding switch"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This call-forwarding switch is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SmartForward options",
+        "description": "When a VPN IP is configured, it controls Auto: reachable turns call forwarding on, confirmed unreachable turns it off. Home Assistant must be able to reach the address.",
+        "data": {
+          "arrival_delay": "Arrival confirmation delay (seconds)",
+          "away_delay": "Absence confirmation delay (seconds)",
+          "startup_grace": "Startup grace period (seconds)",
+          "reconcile_interval": "Reconciliation interval (seconds)",
+          "max_attempts": "Maximum synchronization attempts",
+          "vpn_ip": "VPN IP address to ping (optional)",
+          "vpn_poll_interval": "VPN IP ping interval (seconds)",
+          "vpn_failure_threshold": "Missed pings before marking the IP unreachable",
+          "mode": "Initial operating mode"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Enter a valid IPv4 or IPv6 address."
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Auto",
+          "force_on": "Force On",
+          "force_off": "Force Off"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatic"
+      }
+    },
+    "button": {
+      "sync": {
+        "name": "Sync"
+      }
+    },
+    "binary_sensor": {
+      "presence": {
+        "name": "Presence"
+      },
+      "synchronized": {
+        "name": "Synchronized"
+      }
+    },
+    "device_tracker": {
+      "vpn_ip_tracker": {
+        "name": "VPN IP tracker"
+      }
+    },
+    "sensor": {
+      "presence_state": {
+        "name": "Presence state"
+      },
+      "decision": {
+        "name": "Decision"
+      },
+      "last_reason": {
+        "name": "Last reason"
+      },
+      "last_success": {
+        "name": "Last success"
+      },
+      "last_error": {
+        "name": "Last error"
+      },
+      "retry_count": {
+        "name": "Retry count"
+      },
+      "vpn_ip_error": {
+        "name": "VPN IP ping error"
+      }
+    }
+  }
+}

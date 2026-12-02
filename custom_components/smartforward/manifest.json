@@ -1,0 +1,12 @@
+{
+  "domain": "smartforward",
+  "name": "SmartForward",
+  "version": "1.0.0",
+  "config_flow": true,
+  "documentation": "https://github.com/mythico007/SmartForward",
+  "issue_tracker": "https://github.com/mythico007/SmartForward/issues",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "requirements": ["icmplib==3.0.4"],
+  "codeowners": ["@mythico007"]
+}
