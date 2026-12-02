@@ -11,7 +11,7 @@ from .const import PRESENCE_AWAY, PRESENCE_PRESENT, PRESENCE_UNCERTAIN
 
 
 class PresenceEngine:
-    """Convert tracker states into stable present/away/uncertain states."""
+    """Convert presence-entity states into stable present/away/uncertain states."""
 
     def __init__(
         self,
@@ -41,7 +41,7 @@ class PresenceEngine:
         return self.stable_state
 
     def observe(self, raw_state: str | None) -> None:
-        """Process the current device_tracker state."""
+        """Process the current presence entity state."""
         target = {
             "home": PRESENCE_PRESENT,
             "not_home": PRESENCE_AWAY,

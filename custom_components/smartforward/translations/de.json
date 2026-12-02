@@ -3,9 +3,9 @@
     "step": {
       "user": {
         "title": "SmartForward",
-        "description": "Wähle den Präsenz-Tracker des Smartphones und den Switch der Rufumleitung.",
+        "description": "Wähle einen Geräte-Tracker oder eine Person-Entität als Präsenzquelle und den Switch der Rufumleitung.",
         "data": {
-          "tracker_entity": "Präsenz-Tracker",
+          "tracker_entity": "Präsenzquelle (Geräte-Tracker oder Person)",
           "target_entity": "Rufumleitungs-Switch"
         }
       }

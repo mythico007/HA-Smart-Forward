@@ -44,7 +44,7 @@ class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> config_entries.FlowResult:
-        """Select the presence tracker and call-forwarding switch."""
+        """Select a presence tracker or person and the call-forwarding switch."""
         if user_input is not None:
             await self.async_set_unique_id(user_input[CONF_TARGET])
             self._abort_if_unique_id_configured()
@@ -53,7 +53,9 @@ class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         schema = vol.Schema(
             {
                 vol.Required(CONF_TRACKER): selector.EntitySelector(
-                    selector.EntitySelectorConfig(domain="device_tracker")
+                    selector.EntitySelectorConfig(
+                        domain=["device_tracker", "person"]
+                    )
                 ),
                 vol.Required(CONF_TARGET): selector.EntitySelector(
                     selector.EntitySelectorConfig(domain="switch")

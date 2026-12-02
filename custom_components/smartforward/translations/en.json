@@ -3,9 +3,9 @@
     "step": {
       "user": {
         "title": "SmartForward",
-        "description": "Choose the smartphone presence tracker and the call-forwarding switch.",
+        "description": "Choose a device tracker or person entity for presence and the call-forwarding switch.",
         "data": {
-          "tracker_entity": "Presence tracker",
+          "tracker_entity": "Presence source (device tracker or person)",
           "target_entity": "Call-forwarding switch"
         }
       }

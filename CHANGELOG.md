@@ -3,6 +3,10 @@
 Notable changes to SmartForward are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Allow selecting a Home Assistant `person` entity as the presence source.
+
 ## [1.0.2] - 2026-12-02
 
 - Add a manual Lovelace dashboard card example.

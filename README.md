@@ -6,7 +6,7 @@ SmartForward is a Home Assistant custom integration that controls an existing ca
 
 ## Features
 
-- Select one `device_tracker` and one existing `switch` through the Home Assistant UI.
+- Select one `device_tracker` or `person` entity and one existing `switch` through the Home Assistant UI.
 - Debounce arrivals and departures independently. Unknown, unavailable, or changing tracker states do not trigger a switch operation.
 - Choose **Auto**, **Force On**, or **Force Off** at any time.
 - Optionally use the ICMP reachability of a fixed VPN IP as the Auto-mode signal instead of presence.
@@ -32,7 +32,7 @@ Copy `custom_components/smartforward` into `<config>/custom_components/`, creati
 
 After installation, go to **Settings → Devices & services → Add integration**, search for **SmartForward**, and select:
 
-- A smartphone `device_tracker` entity. The presence logic recognizes `home` and `not_home`; other states are treated as uncertain.
+- A smartphone `device_tracker` or `person` entity. The presence logic recognizes `home` and `not_home`; other states are treated as uncertain. To combine several trackers, add them to a Home Assistant Person and select that person.
 - The existing call-forwarding `switch` entity to control.
 
 Each call-forwarding switch can only be configured once. Options can later be changed from the integration's **Configure** action; changing options reloads the integration.
