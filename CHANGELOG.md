@@ -8,6 +8,7 @@ Notable changes to SmartForward are documented here. Versions follow
 - Add Marketplace category metadata and CI validation for HACS and Home Assistant.
 - Align the manifest version with the release tag and update Marketplace installation guidance.
 - Remove the obsolete `strings.json`; custom integrations use `translations/`.
+- Use recognized brand-image naming and allow Home Assistant to manage the `icmplib` version.
 
 ## [1.0.0] - Initial release
 
