@@ -90,6 +90,12 @@ SmartForward creates a device with these entities (entity IDs may vary if Home A
 
 The VPN IP tracker is available only after a ping result is known. Diagnostic downloads redact the configured VPN IP; entity IDs and other diagnostic state may still reveal details of your Home Assistant setup.
 
+## Lovelace dashboard
+
+A responsive dashboard example using built-in Home Assistant cards is available at [`examples/lovelace-dashboard.yaml`](examples/lovelace-dashboard.yaml). Copy its `views` entry into a dashboard's raw configuration, or use the complete file for a new YAML dashboard. No custom Lovelace cards are required.
+
+Entity IDs can differ if Home Assistant has renamed an entity to avoid a conflict. Check **Settings → Devices & services → Entities** and update the example to match your IDs. The target call-forwarding switch is optional in the example; uncomment its row and replace the example ID with the switch selected during SmartForward setup. If you configured a VPN IP, the file also includes an optional VPN status card to add to a section.
+
 ## Troubleshooting
 
 - **The switch does not change:** Check the selected tracker and target entities, their availability, and the SmartForward decision and last-error sensors. In Auto mode, `keep` means the input is not yet confirmed or automatic control is paused.
