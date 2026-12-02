@@ -3,9 +3,10 @@
 Notable changes to SmartForward are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.3] - 2026-12-02
 
-- Allow selecting a Home Assistant `person` entity as the presence source, including for existing entries through **Configure**.
+- Allow selecting a Home Assistant `person` entity as the presence source,
+  including for existing entries through **Configure**.
 
 ## [1.0.2] - 2026-12-02
 
