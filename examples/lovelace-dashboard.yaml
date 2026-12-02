@@ -1,94 +1,70 @@
-views:
-  - title: SmartForward
-    path: smartforward
-    icon: mdi:phone-forward
-    type: sections
-    max_columns: 3
-    sections:
-      - type: grid
-        cards:
-          - type: heading
-            heading: Controls
-            icon: mdi:tune-variant
-          - type: entities
-            title: Call forwarding
-            show_header_toggle: false
-            entities:
-              - entity: select.smartforward_mode
-                name: Operating mode
-              - entity: switch.smartforward_automatic
-                name: Automatic control
-              - entity: button.smartforward_sync
-                name: Reconcile now
-              # Optional: replace with the entity_id of your call-forwarding switch.
-              # - entity: switch.your_call_forwarding_switch
-          - type: markdown
-            content: >-
-              **Auto** follows confirmed presence, or the configured VPN IP.
-              Unknown input means **Keep**: the target switch is left unchanged.
-              **Force On** and **Force Off** always take priority.
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |
+      ## SmartForward
+      Presence-based call forwarding at a glance.
 
-      - type: grid
-        cards:
-          - type: heading
-            heading: At a glance
-            icon: mdi:eye-outline
-          - type: grid
-            columns: 3
-            square: false
-            cards:
-              - type: tile
-                entity: binary_sensor.smartforward_presence
-                name: Presence
-                icon: mdi:home-account
-                color: teal
-              - type: tile
-                entity: sensor.smartforward_decision
-                name: Decision
-                icon: mdi:call-split
-                color: indigo
-              - type: tile
-                entity: binary_sensor.smartforward_synchronized
-                name: In sync
-                icon: mdi:sync
-                color: green
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: binary_sensor.smartforward_presence
+        name: Presence
+        icon: mdi:home-account
+        color: teal
+      - type: tile
+        entity: sensor.smartforward_decision
+        name: Decision
+        icon: mdi:call-split
+        color: indigo
+      - type: tile
+        entity: binary_sensor.smartforward_synchronized
+        name: In sync
+        icon: mdi:sync
+        color: green
 
-      - type: grid
-        cards:
-          - type: heading
-            heading: Diagnostics
-            icon: mdi:clipboard-text-search-outline
-          - type: entities
-            title: Latest status
-            show_header_toggle: false
-            entities:
-              - entity: sensor.smartforward_presence_state
-                name: Presence state
-              - entity: sensor.smartforward_last_reason
-                name: Decision reason
-              - entity: sensor.smartforward_last_success
-                name: Last successful sync
-              - entity: sensor.smartforward_last_error
-                name: Last error
-              - entity: sensor.smartforward_retry_count
-                name: Retry count
+  - type: entities
+    title: Call forwarding
+    show_header_toggle: false
+    entities:
+      - entity: select.smartforward_mode
+        name: Operating mode
+      - entity: switch.smartforward_automatic
+        name: Automatic control
+      - entity: button.smartforward_sync
+        name: Reconcile now
+      # Optional: replace with the entity_id of your call-forwarding switch.
+      # - entity: switch.your_call_forwarding_switch
 
-      - type: grid
-        cards:
-          - type: heading
-            heading: Recent activity
-            icon: mdi:chart-timeline-variant
-          - type: history-graph
-            hours_to_show: 24
-            entities:
-              - entity: binary_sensor.smartforward_presence
-                name: Presence
-              - entity: sensor.smartforward_decision
-                name: Decision
-              - entity: binary_sensor.smartforward_synchronized
-                name: In sync
+  - type: entities
+    title: Latest status
+    show_header_toggle: false
+    entities:
+      - entity: sensor.smartforward_presence_state
+        name: Presence state
+      - entity: sensor.smartforward_last_reason
+        name: Decision reason
+      - entity: sensor.smartforward_last_success
+        name: Last successful sync
+      - entity: sensor.smartforward_last_error
+        name: Last error
+      - entity: sensor.smartforward_retry_count
+        name: Retry count
 
-# If a VPN IP is configured, add this card to a section's cards list:
+  - type: history-graph
+    title: Recent activity
+    hours_to_show: 24
+    entities:
+      - entity: binary_sensor.smartforward_presence
+        name: Presence
+      - entity: sensor.smartforward_decision
+        name: Decision
+      - entity: binary_sensor.smartforward_synchronized
+        name: In sync
+
+# If a VPN IP is configured, add this card to the `cards` list:
 # - type: entities
 #   title: VPN reachability
 #   entities:

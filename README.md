@@ -92,9 +92,9 @@ The VPN IP tracker is available only after a ping result is known. Diagnostic do
 
 ## Lovelace dashboard
 
-A responsive dashboard example using built-in Home Assistant cards is available at [`examples/lovelace-dashboard.yaml`](examples/lovelace-dashboard.yaml). Copy its `views` entry into a dashboard's raw configuration, or use the complete file for a new YAML dashboard. No custom Lovelace cards are required.
+A Lovelace card using built-in Home Assistant cards is available at [`examples/lovelace-dashboard.yaml`](examples/lovelace-dashboard.yaml). In a dashboard, choose **Edit dashboard → Add card → Manual**, then paste the file contents. No custom Lovelace cards are required.
 
-Entity IDs can differ if Home Assistant has renamed an entity to avoid a conflict. Check **Settings → Devices & services → Entities** and update the example to match your IDs. The target call-forwarding switch is optional in the example; uncomment its row and replace the example ID with the switch selected during SmartForward setup. If you configured a VPN IP, the file also includes an optional VPN status card to add to a section.
+Entity IDs can differ if Home Assistant has renamed an entity to avoid a conflict. Check **Settings → Devices & services → Entities** and update the example to match your IDs. The target call-forwarding switch is optional in the example; uncomment its row and replace the example ID with the switch selected during SmartForward setup. If you configured a VPN IP, the file also includes an optional VPN status card to add to the stack's `cards` list.
 
 ## Troubleshooting
 
