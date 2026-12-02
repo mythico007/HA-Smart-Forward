@@ -1,5 +1,7 @@
 # SmartForward
 
+[![Open SmartForward in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mythico007&repository=SmartForward&category=integration)
+
 SmartForward is a Home Assistant custom integration that controls an existing call-forwarding switch using confirmed smartphone presence. It adds a safety-oriented decision and synchronization layer; it does not configure call-forwarding rules or communicate directly with a FRITZ!Box.
 
 ## Features
@@ -13,7 +15,11 @@ SmartForward is a Home Assistant custom integration that controls an existing ca
 
 ## Installation
 
-### HACS
+### Home Assistant 2026.11 and newer
+
+Open **Settings → Marketplace**, search for **SmartForward**, and install it. Until SmartForward is accepted into the default catalog, use the button above or add `https://github.com/mythico007/SmartForward` as a custom **Integration** repository.
+
+### Home Assistant 2026.10 and older (HACS)
 
 1. In Home Assistant, open **HACS → Integrations**, open the menu, and choose **Custom repositories**.
 2. Add [`mythico007/SmartForward`](https://github.com/mythico007/SmartForward) and select **Integration** as the category.
@@ -101,6 +107,10 @@ SmartForward operates on Home Assistant entities and does not require FRITZ!Box 
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for development and release guidance.
 - SmartForward is distributed under the [Apache License 2.0](LICENSE).
 
+## Marketplace catalog
+
+The public Marketplace catalog is maintained in [`hacs/default`](https://github.com/hacs/default). Until its maintainers accept SmartForward into that catalog, add the repository using the button above. Once accepted, it will appear in Marketplace search for everyone.
+
 ## Versioning
 
-The integration version is maintained in `custom_components/smartforward/manifest.json`. Releases use [Semantic Versioning](https://semver.org/) and matching version tags and GitHub Releases (for example, manifest version `1.2.3` and release tag `v1.2.3`). See [CHANGELOG.md](CHANGELOG.md) for release history.
+The integration version is maintained in `custom_components/smartforward/manifest.json`. Releases use [Semantic Versioning](https://semver.org/): the manifest version must match the published GitHub Release tag without its `v` prefix (for example, manifest version `1.2.3` and release tag `v1.2.3`). Validation workflows must pass before publishing each release. See [CHANGELOG.md](CHANGELOG.md) for release history.

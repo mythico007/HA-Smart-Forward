@@ -24,7 +24,12 @@ SmartForward follows Semantic Versioning (`MAJOR.MINOR.PATCH`). The version in
 `custom_components/smartforward/manifest.json` is the release source of truth;
 document user-visible changes in `CHANGELOG.md` in the same change.
 
-For a release, update the manifest version and changelog, then create and publish
-a GitHub Release whose tag matches the version with a `v` prefix (for example,
-manifest `1.2.3` and release tag `v1.2.3`). HACS uses published GitHub Releases
-when available; a tag without a published release is not sufficient.
+For a release, update the manifest version and changelog, then wait for both the
+HACS validation and hassfest GitHub Actions to pass. Create and publish a GitHub
+Release whose tag matches the version with a `v` prefix (for example, manifest
+`1.2.3` and release tag `v1.2.3`). The Marketplace uses published GitHub
+Releases; a tag without a published release is not sufficient.
+
+To request inclusion in the public Marketplace catalog, follow the current
+[catalog submission guide](https://contributors.home-assistant.io/marketplace/guides/catalog/).
+Catalog inclusion requires passing validation workflows and a published release.

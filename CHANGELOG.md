@@ -3,6 +3,12 @@
 Notable changes to SmartForward are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-02
+
+- Add Marketplace category metadata and CI validation for HACS and Home Assistant.
+- Align the manifest version with the release tag and update Marketplace installation guidance.
+- Remove the obsolete `strings.json`; custom integrations use `translations/`.
+
 ## [1.0.0] - Initial release
 
 - Add UI-based setup for a presence tracker and call-forwarding switch.
