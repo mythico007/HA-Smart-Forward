@@ -20,6 +20,7 @@
         "title": "SmartForward-Optionen",
         "description": "Wenn eine VPN-IP eingetragen ist, steuert sie Automatik: erreichbar schaltet die Rufumleitung ein, bestätigt nicht erreichbar schaltet sie aus. Home Assistant muss die Adresse erreichen können.",
         "data": {
+          "tracker_entity": "Präsenzquelle (Geräte-Tracker oder Person)",
           "arrival_delay": "Verzögerung bei Ankunft (Sekunden)",
           "away_delay": "Verzögerung bei Abwesenheit (Sekunden)",
           "startup_grace": "Startverzögerung (Sekunden)",

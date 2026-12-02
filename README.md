@@ -35,7 +35,7 @@ After installation, go to **Settings → Devices & services → Add integration*
 - A smartphone `device_tracker` or `person` entity. The presence logic recognizes `home` and `not_home`; other states are treated as uncertain. To combine several trackers, add them to a Home Assistant Person and select that person.
 - The existing call-forwarding `switch` entity to control.
 
-Each call-forwarding switch can only be configured once. Options can later be changed from the integration's **Configure** action; changing options reloads the integration.
+Each call-forwarding switch can only be configured once. Options, including the selected presence source, can later be changed from the integration's **Configure** action; changing options reloads the integration.
 
 ## Operation
 

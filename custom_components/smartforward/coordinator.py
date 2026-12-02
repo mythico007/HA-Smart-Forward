@@ -52,7 +52,9 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         self.entry = entry
-        self.tracker_entity: str = entry.data[CONF_TRACKER]
+        self.tracker_entity: str = entry.options.get(
+            CONF_TRACKER, entry.data[CONF_TRACKER]
+        )
         self.target_entity: str = entry.data[CONF_TARGET]
         options = entry.options
         self._startup_grace = int(

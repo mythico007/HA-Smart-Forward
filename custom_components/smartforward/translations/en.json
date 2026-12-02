@@ -20,6 +20,7 @@
         "title": "SmartForward options",
         "description": "When a VPN IP is configured, it controls Auto: reachable turns call forwarding on, confirmed unreachable turns it off. Home Assistant must be able to reach the address.",
         "data": {
+          "tracker_entity": "Presence source (device tracker or person)",
           "arrival_delay": "Arrival confirmation delay (seconds)",
           "away_delay": "Absence confirmation delay (seconds)",
           "startup_grace": "Startup grace period (seconds)",

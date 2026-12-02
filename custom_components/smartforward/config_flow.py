@@ -103,6 +103,16 @@ class SmartForwardOptionsFlow(config_entries.OptionsFlow):
         schema = vol.Schema(
             {
                 vol.Required(
+                    CONF_TRACKER,
+                    default=current.get(
+                        CONF_TRACKER, self._entry.data[CONF_TRACKER]
+                    ),
+                ): selector.EntitySelector(
+                    selector.EntitySelectorConfig(
+                        domain=["device_tracker", "person"]
+                    )
+                ),
+                vol.Required(
                     OPT_ARRIVAL_DELAY,
                     default=current.get(OPT_ARRIVAL_DELAY, DEFAULT_ARRIVAL_DELAY),
                 ): selector.NumberSelector(
