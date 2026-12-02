@@ -1,3 +1,5 @@
+# These IDs match the German translations with the SmartForward device in the
+# "Wohnung" area. Update them if your Home Assistant area or language differs.
 type: vertical-stack
 cards:
   - type: markdown
@@ -10,17 +12,17 @@ cards:
     square: false
     cards:
       - type: tile
-        entity: binary_sensor.smartforward_presence
+        entity: binary_sensor.wohnung_smartforward_anwesenheit
         name: Presence
         icon: mdi:home-account
         color: teal
       - type: tile
-        entity: sensor.smartforward_decision
+        entity: sensor.wohnung_smartforward_entscheidung
         name: Decision
         icon: mdi:call-split
         color: indigo
       - type: tile
-        entity: binary_sensor.smartforward_synchronized
+        entity: binary_sensor.wohnung_smartforward_synchronisiert
         name: In sync
         icon: mdi:sync
         color: green
@@ -29,11 +31,11 @@ cards:
     title: Call forwarding
     show_header_toggle: false
     entities:
-      - entity: select.smartforward_mode
+      - entity: select.wohnung_smartforward_modus
         name: Operating mode
-      - entity: switch.smartforward_automatic
+      - entity: switch.wohnung_smartforward_automatik
         name: Automatic control
-      - entity: button.smartforward_sync
+      - entity: button.wohnung_smartforward_synchronisieren
         name: Reconcile now
       # Optional: replace with the entity_id of your call-forwarding switch.
       # - entity: switch.your_call_forwarding_switch
@@ -42,31 +44,31 @@ cards:
     title: Latest status
     show_header_toggle: false
     entities:
-      - entity: sensor.smartforward_presence_state
+      - entity: sensor.wohnung_smartforward_prasenzstatus
         name: Presence state
-      - entity: sensor.smartforward_last_reason
+      - entity: sensor.wohnung_smartforward_letzter_grund
         name: Decision reason
-      - entity: sensor.smartforward_last_success
+      - entity: sensor.wohnung_smartforward_letzter_erfolg
         name: Last successful sync
-      - entity: sensor.smartforward_last_error
+      - entity: sensor.wohnung_smartforward_letzter_fehler
         name: Last error
-      - entity: sensor.smartforward_retry_count
+      - entity: sensor.wohnung_smartforward_wiederholungszahler
         name: Retry count
 
   - type: history-graph
     title: Recent activity
     hours_to_show: 24
     entities:
-      - entity: binary_sensor.smartforward_presence
+      - entity: binary_sensor.wohnung_smartforward_anwesenheit
         name: Presence
-      - entity: sensor.smartforward_decision
+      - entity: sensor.wohnung_smartforward_entscheidung
         name: Decision
-      - entity: binary_sensor.smartforward_synchronized
+      - entity: binary_sensor.wohnung_smartforward_synchronisiert
         name: In sync
 
 # If a VPN IP is configured, add this card to the `cards` list:
 # - type: entities
 #   title: VPN reachability
 #   entities:
-#     - entity: device_tracker.smartforward_vpn_ip_tracker
-#     - entity: sensor.smartforward_vpn_ip_error
+#     - entity: device_tracker.wohnung_smartforward_vpn_ip_tracker
+#     - entity: sensor.wohnung_smartforward_vpn_ip_pingfehler

@@ -94,7 +94,7 @@ The VPN IP tracker is available only after a ping result is known. Diagnostic do
 
 A Lovelace card using built-in Home Assistant cards is available at [`examples/lovelace-dashboard.yaml`](examples/lovelace-dashboard.yaml). In a dashboard, choose **Edit dashboard → Add card → Manual**, then paste the file contents. No custom Lovelace cards are required.
 
-Entity IDs can differ if Home Assistant has renamed an entity to avoid a conflict. Check **Settings → Devices & services → Entities** and update the example to match your IDs. The target call-forwarding switch is optional in the example; uncomment its row and replace the example ID with the switch selected during SmartForward setup. If you configured a VPN IP, the file also includes an optional VPN status card to add to the stack's `cards` list.
+The example's IDs match the German translation when the SmartForward device is assigned to the **Wohnung** area (for example, `sensor.wohnung_smartforward_prasenzstatus`). Home Assistant also includes the device area and server-language translation in generated entity IDs, so check **Settings → Devices & services → Entities** and adjust the example if your IDs differ. The target call-forwarding switch is optional; uncomment its row and replace the example ID with the switch selected during SmartForward setup. If you configured a VPN IP, the file includes an optional VPN status card to add to the stack's `cards` list.
 
 ## Troubleshooting
 
