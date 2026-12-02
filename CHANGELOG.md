@@ -3,6 +3,11 @@
 Notable changes to SmartForward are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-02
+
+- Add a manual Lovelace dashboard card example.
+- Align the dashboard entity IDs with the German translation and the `Wohnung` area.
+
 ## [1.0.1] - 2026-12-02
 
 - Add Marketplace category metadata and CI validation for HACS and Home Assistant.
