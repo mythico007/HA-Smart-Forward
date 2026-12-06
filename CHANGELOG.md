@@ -3,6 +3,10 @@
 Notable changes to Smart Forward are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2026-12-06
+
+- Update the HACS repository display name to `Smart Forward`.
+
 ## [1.0.4] - 2026-12-06
 
 - Rename the GitHub and HACS repository to `HA-Smart-Forward`.
