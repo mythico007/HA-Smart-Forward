@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "SmartForward",
+        "title": "Smart Forward",
         "description": "Wähle einen Geräte-Tracker oder eine Person-Entität als Präsenzquelle und den Switch der Rufumleitung.",
         "data": {
           "tracker_entity": "Präsenzquelle (Geräte-Tracker oder Person)",
@@ -17,7 +17,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "SmartForward-Optionen",
+        "title": "Smart Forward-Optionen",
         "description": "Wenn eine VPN-IP eingetragen ist, steuert sie Automatik: erreichbar schaltet die Rufumleitung ein, bestätigt nicht erreichbar schaltet sie aus. Home Assistant muss die Adresse erreichen können.",
         "data": {
           "tracker_entity": "Präsenzquelle (Geräte-Tracker oder Person)",

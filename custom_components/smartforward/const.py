@@ -1,4 +1,4 @@
-"""Constants for SmartForward."""
+"""Constants for Smart Forward."""
 
 from datetime import timedelta
 

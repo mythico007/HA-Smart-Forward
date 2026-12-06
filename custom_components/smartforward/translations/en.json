@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "SmartForward",
+        "title": "Smart Forward",
         "description": "Choose a device tracker or person entity for presence and the call-forwarding switch.",
         "data": {
           "tracker_entity": "Presence source (device tracker or person)",
@@ -17,7 +17,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "SmartForward options",
+        "title": "Smart Forward options",
         "description": "When a VPN IP is configured, it controls Auto: reachable turns call forwarding on, confirmed unreachable turns it off. Home Assistant must be able to reach the address.",
         "data": {
           "tracker_entity": "Presence source (device tracker or person)",

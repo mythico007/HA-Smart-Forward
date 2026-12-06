@@ -1,7 +1,13 @@
 # Changelog
 
-Notable changes to SmartForward are documented here. Versions follow
+Notable changes to Smart Forward are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
+
+## [1.0.4] - 2026-12-06
+
+- Rename the GitHub and HACS repository to `HA-Smart-Forward`.
+- Update the Home Assistant display name to `Smart Forward`.
+- Keep the published integration domain `smartforward` unchanged.
 
 ## [1.0.3] - 2026-12-02
 

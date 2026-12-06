@@ -1,4 +1,4 @@
-"""Diagnostics support for SmartForward."""
+"""Diagnostics support for Smart Forward."""
 
 from __future__ import annotations
 

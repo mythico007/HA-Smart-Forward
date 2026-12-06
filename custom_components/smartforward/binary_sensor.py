@@ -1,4 +1,4 @@
-"""Binary sensors for SmartForward."""
+"""Binary sensors for Smart Forward."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .coordinator import SmartForwardCoordinator
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities
 ) -> None:
-    """Set up SmartForward binary sensors."""
+    """Set up Smart Forward binary sensors."""
     coordinator: SmartForwardCoordinator = hass.data[DOMAIN][entry.entry_id]
     async_add_entities(
         [

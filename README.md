@@ -1,8 +1,8 @@
-# SmartForward
+# Smart Forward
 
-[![Open SmartForward in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mythico007&repository=SmartForward&category=integration)
+[![Open Smart Forward in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mythico007&repository=HA-Smart-Forward&category=integration)
 
-SmartForward is a Home Assistant custom integration that controls an existing call-forwarding switch using confirmed smartphone presence. It adds a safety-oriented decision and synchronization layer; it does not configure call-forwarding rules or communicate directly with a FRITZ!Box.
+Smart Forward is a Home Assistant custom integration that controls an existing call-forwarding switch using confirmed smartphone presence. It adds a safety-oriented decision and synchronization layer; it does not configure call-forwarding rules or communicate directly with a FRITZ!Box.
 
 ## Features
 
@@ -17,20 +17,20 @@ SmartForward is a Home Assistant custom integration that controls an existing ca
 
 ### Home Assistant 2026.11 and newer
 
-Open **Settings → Marketplace**, search for **SmartForward**, and install it. Until SmartForward is accepted into the default catalog, use the button above or add `https://github.com/mythico007/SmartForward` as a custom **Integration** repository.
+Open **Settings → Marketplace**, search for **Smart Forward**, and install it. Until Smart Forward is accepted into the default catalog, use the button above or add `https://github.com/mythico007/HA-Smart-Forward` as a custom **Integration** repository.
 
 ### Home Assistant 2026.10 and older (HACS)
 
 1. In Home Assistant, open **HACS → Integrations**, open the menu, and choose **Custom repositories**.
-2. Add [`mythico007/SmartForward`](https://github.com/mythico007/SmartForward) and select **Integration** as the category.
-3. Find **SmartForward** in HACS and install it.
+2. Add [`mythico007/HA-Smart-Forward`](https://github.com/mythico007/HA-Smart-Forward) and select **Integration** as the category.
+3. Find **Smart Forward** in HACS and install it.
 4. Restart Home Assistant.
 
 ### Manual
 
 Copy `custom_components/smartforward` into `<config>/custom_components/`, creating the `custom_components` directory if needed, and restart Home Assistant.
 
-After installation, go to **Settings → Devices & services → Add integration**, search for **SmartForward**, and select:
+After installation, go to **Settings → Devices & services → Add integration**, search for **Smart Forward**, and select:
 
 - A smartphone `device_tracker` or `person` entity. The presence logic recognizes `home` and `not_home`; other states are treated as uncertain. To combine several trackers, add them to a Home Assistant Person and select that person.
 - The existing call-forwarding `switch` entity to control.
@@ -46,7 +46,7 @@ Each call-forwarding switch can only be configured once. Options, including the 
 - **Automatic**: Disable this switch to pause presence-based control in Auto mode. Re-enabling it resumes Auto decisions.
 - **Sync**: Press the button to recalculate and apply the current decision immediately.
 
-In Auto mode, an uncertain presence or VPN status means **Keep**: SmartForward does not change the target switch. On startup, Auto decisions are held for the startup grace period. Force modes still take precedence.
+In Auto mode, an uncertain presence or VPN status means **Keep**: Smart Forward does not change the target switch. On startup, Auto decisions are held for the startup grace period. Force modes still take precedence.
 
 ### Options and defaults
 
@@ -71,7 +71,7 @@ Home Assistant must be able to route to the address, and ICMP traffic must be pe
 
 ## Entities
 
-SmartForward creates a device with these entities (entity IDs may vary if Home Assistant has an entity-ID conflict):
+Smart Forward creates a device with these entities (entity IDs may vary if Home Assistant has an entity-ID conflict):
 
 | Entity | Purpose |
 | --- | --- |
@@ -94,28 +94,28 @@ The VPN IP tracker is available only after a ping result is known. Diagnostic do
 
 A Lovelace card using built-in Home Assistant cards is available at [`examples/lovelace-dashboard.yaml`](examples/lovelace-dashboard.yaml). In a dashboard, choose **Edit dashboard → Add card → Manual**, then paste the file contents. No custom Lovelace cards are required.
 
-The example's IDs match the German translation when the SmartForward device is assigned to the **Wohnung** area (for example, `sensor.wohnung_smartforward_prasenzstatus`). Home Assistant also includes the device area and server-language translation in generated entity IDs, so check **Settings → Devices & services → Entities** and adjust the example if your IDs differ. The target call-forwarding switch is optional; uncomment its row and replace the example ID with the switch selected during SmartForward setup. If you configured a VPN IP, the file includes an optional VPN status card to add to the stack's `cards` list.
+The example's IDs match the German translation when the Smart Forward device is assigned to the **Wohnung** area (for example, `sensor.wohnung_smartforward_prasenzstatus`). Home Assistant also includes the device area and server-language translation in generated entity IDs, so check **Settings → Devices & services → Entities** and adjust the example if your IDs differ. The target call-forwarding switch is optional; uncomment its row and replace the example ID with the switch selected during Smart Forward setup. If you configured a VPN IP, the file includes an optional VPN status card to add to the stack's `cards` list.
 
 ## Troubleshooting
 
-- **The switch does not change:** Check the selected tracker and target entities, their availability, and the SmartForward decision and last-error sensors. In Auto mode, `keep` means the input is not yet confirmed or automatic control is paused.
+- **The switch does not change:** Check the selected tracker and target entities, their availability, and the Smart Forward decision and last-error sensors. In Auto mode, `keep` means the input is not yet confirmed or automatic control is paused.
 - **VPN IP stays unknown:** Confirm that the Home Assistant host can route to the IP and send ICMP packets. Verify that ICMP is not blocked by the destination or network.
-- **A command is not reflected:** Confirm that the selected target is a working switch. SmartForward verifies the reported state and displays synchronization errors; it does not create or repair the underlying call-forwarding entity.
+- **A command is not reflected:** Confirm that the selected target is a working switch. Smart Forward verifies the reported state and displays synchronization errors; it does not create or repair the underlying call-forwarding entity.
 - **Changes do not appear after an update:** Restart Home Assistant after installing or upgrading the integration.
 
 ## Privacy
 
-SmartForward operates on Home Assistant entities and does not require FRITZ!Box credentials, a cloud account, or an external service. If configured, the VPN IP is pinged from the Home Assistant host. Diagnostic downloads redact that configured IP, but can include entity IDs and runtime state; review a diagnostic file before sharing it.
+Smart Forward operates on Home Assistant entities and does not require FRITZ!Box credentials, a cloud account, or an external service. If configured, the VPN IP is pinged from the Home Assistant host. Diagnostic downloads redact that configured IP, but can include entity IDs and runtime state; review a diagnostic file before sharing it.
 
 ## Support and contributions
 
-- Report bugs or request features in the [issue tracker](https://github.com/mythico007/SmartForward/issues).
+- Report bugs or request features in the [issue tracker](https://github.com/mythico007/HA-Smart-Forward/issues).
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for development and release guidance.
-- SmartForward is distributed under the [Apache License 2.0](LICENSE).
+- Smart Forward is distributed under the [Apache License 2.0](LICENSE).
 
 ## Marketplace catalog
 
-The public Marketplace catalog is maintained in [`hacs/default`](https://github.com/hacs/default). Until its maintainers accept SmartForward into that catalog, add the repository using the button above. Once accepted, it will appear in Marketplace search for everyone.
+The public Marketplace catalog is maintained in [`hacs/default`](https://github.com/hacs/default). Until its maintainers accept Smart Forward into that catalog, add the repository using the button above. Once accepted, it will appear in Marketplace search for everyone.
 
 ## Versioning
 

@@ -1,10 +1,10 @@
-# These IDs match the German translations with the SmartForward device in the
+# These IDs match the German translations with the Smart Forward device in the
 # "Wohnung" area. Update them if your Home Assistant area or language differs.
 type: vertical-stack
 cards:
   - type: markdown
     content: |
-      ## SmartForward
+      ## Smart Forward
       Presence-based call forwarding at a glance.
 
   - type: grid

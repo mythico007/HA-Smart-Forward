@@ -1,4 +1,4 @@
-"""Coordination, synchronization, and diagnostics for SmartForward."""
+"""Coordination, synchronization, and diagnostics for Smart Forward."""
 
 from __future__ import annotations
 
@@ -98,8 +98,8 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
         self.device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
-            name="SmartForward",
-            manufacturer="SmartForward",
+            name="Smart Forward",
+            manufacturer="Smart Forward",
             model="Presence-based call forwarding",
         )
 

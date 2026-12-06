@@ -1,4 +1,4 @@
-"""Select entities for SmartForward."""
+"""Select entities for Smart Forward."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .coordinator import SmartForwardCoordinator
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities
 ) -> None:
-    """Set up SmartForward selects."""
+    """Set up Smart Forward selects."""
     coordinator: SmartForwardCoordinator = hass.data[DOMAIN][entry.entry_id]
     async_add_entities([SmartForwardModeSelect(coordinator, entry)])
 

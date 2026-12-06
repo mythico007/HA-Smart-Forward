@@ -1,8 +1,8 @@
 # Contributing
 
 Issues and pull requests are welcome. Before opening an issue, check whether it
-already exists in the [issue tracker](https://github.com/mythico007/SmartForward/issues).
-When reporting a problem, include the Home Assistant version, SmartForward
+already exists in the [issue tracker](https://github.com/mythico007/HA-Smart-Forward/issues).
+When reporting a problem, include the Home Assistant version, Smart Forward
 version, relevant entity states, and a redacted diagnostic download. Review
 diagnostic data before sharing it: entity IDs and runtime state can identify
 details of your setup.
@@ -20,7 +20,7 @@ issues or pull requests.
 
 ## Releases and versioning
 
-SmartForward follows Semantic Versioning (`MAJOR.MINOR.PATCH`). The version in
+Smart Forward follows Semantic Versioning (`MAJOR.MINOR.PATCH`). The version in
 `custom_components/smartforward/manifest.json` is the release source of truth;
 document user-visible changes in `CHANGELOG.md` in the same change.
 

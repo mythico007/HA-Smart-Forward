@@ -1,4 +1,4 @@
-"""Config flow for SmartForward."""
+"""Config flow for Smart Forward."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from .const import (
 
 
 class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Configure SmartForward."""
+    """Configure Smart Forward."""
 
     VERSION = 1
 
@@ -48,7 +48,7 @@ class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             await self.async_set_unique_id(user_input[CONF_TARGET])
             self._abort_if_unique_id_configured()
-            return self.async_create_entry(title="SmartForward", data=user_input)
+            return self.async_create_entry(title="Smart Forward", data=user_input)
 
         schema = vol.Schema(
             {
@@ -74,7 +74,7 @@ class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class SmartForwardOptionsFlow(config_entries.OptionsFlow):
-    """Configure SmartForward timing and initial mode."""
+    """Configure Smart Forward timing and initial mode."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
         self._entry = config_entry

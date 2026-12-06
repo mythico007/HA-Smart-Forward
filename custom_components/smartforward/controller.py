@@ -1,4 +1,4 @@
-"""Decision logic for SmartForward."""
+"""Decision logic for Smart Forward."""
 
 from .const import (
     DECISION_KEEP,

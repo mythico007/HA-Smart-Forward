@@ -1,4 +1,4 @@
-"""SmartForward Home Assistant integration."""
+"""Smart Forward Home Assistant integration."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ PLATFORMS: list[Platform] = [
 ]
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up SmartForward from a config entry."""
+    """Set up Smart Forward from a config entry."""
     coordinator = SmartForwardCoordinator(hass, entry)
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
     entry.async_on_unload(
