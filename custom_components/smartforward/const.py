@@ -8,6 +8,8 @@ CONF_TRACKER = "tracker_entity"
 CONF_TARGET = "target_entity"
 CONF_IPHONE_ENABLED = "iphone_enabled"
 CONF_IPHONE_WEBHOOK_ID = "iphone_webhook_id"
+CONF_ANDROID_ENABLED = "android_enabled"
+CONF_ANDROID_WEBHOOK_ID = "android_webhook_id"
 
 OPT_ARRIVAL_DELAY = "arrival_delay"
 OPT_AWAY_DELAY = "away_delay"

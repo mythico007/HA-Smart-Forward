@@ -18,6 +18,8 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CONF_ANDROID_ENABLED,
+    CONF_ANDROID_WEBHOOK_ID,
     CONF_IPHONE_ENABLED,
     CONF_IPHONE_WEBHOOK_ID,
     CONF_TARGET,
@@ -62,6 +64,14 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.iphone_state: str | None = None
         self.iphone_last_event = None
         self.iphone_last_payload: dict[str, Any] | None = None
+        self.android_enabled = entry.options.get(
+            CONF_ANDROID_ENABLED,
+            entry.data.get(CONF_ANDROID_ENABLED, False),
+        )
+        self.android_webhook_id = entry.data.get(CONF_ANDROID_WEBHOOK_ID, "")
+        self.android_state: str | None = None
+        self.android_last_event = None
+        self.android_last_payload: dict[str, Any] | None = None
         self.tracker_entity: str = entry.options.get(
             CONF_TRACKER, entry.data[CONF_TRACKER]
         )
@@ -132,6 +142,13 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return None
         return f"/api/webhook/{self.iphone_webhook_id}"
 
+    @property
+    def android_webhook_url(self) -> str | None:
+        """Return the relative Android automation webhook URL."""
+        if not self.android_enabled or not self.android_webhook_id:
+            return None
+        return f"/api/webhook/{self.android_webhook_id}"
+
     async def _async_update_data(self) -> dict[str, Any]:
         """Evaluate the desired state and reconcile the target switch."""
         desired, reason = decide(
@@ -155,33 +172,49 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     def async_iphone_presence(self, status: str, payload: dict[str, Any]) -> None:
         """Apply a presence update received from an iPhone shortcut."""
+        self._async_webhook_presence("iPhone", status, payload)
+
+    def async_android_presence(self, status: str, payload: dict[str, Any]) -> None:
+        """Apply a presence update received from an Android automation."""
+        self._async_webhook_presence("Android", status, payload)
+
+    def _async_webhook_presence(
+        self, source: str, status: str, payload: dict[str, Any]
+    ) -> None:
+        """Store and apply one smartphone webhook presence event."""
         if status == "unknown":
-            self.iphone_state = None
+            raw_state = None
+        else:
+            raw_state = {
+                "home": "home",
+                "present": "home",
+                "away": "not_home",
+                "absent": "not_home",
+            }.get(status)
+            if raw_state is None:
+                return
+
+        if source == "iPhone":
+            self.iphone_state = raw_state
             self.iphone_last_payload = payload
             self.iphone_last_event = dt_util.utcnow()
-            _LOGGER.info("iPhone presence webhook marked presence unknown")
+        else:
+            self.android_state = raw_state
+            self.android_last_payload = payload
+            self.android_last_event = dt_util.utcnow()
+
+        if raw_state is None:
+            _LOGGER.info("%s presence webhook marked presence unknown", source)
+        else:
+            _LOGGER.info(
+                "%s presence webhook changed Smart Forward presence to %s",
+                source,
+                status,
+            )
+        if raw_state is None:
             if self.startup_complete:
                 self.presence.observe(None)
-            self.hass.async_create_task(self.async_request_refresh())
-            return
-
-        raw_state = {
-            "home": "home",
-            "present": "home",
-            "away": "not_home",
-            "absent": "not_home",
-        }.get(status)
-        if raw_state is None:
-            return
-
-        self.iphone_state = raw_state
-        self.iphone_last_payload = payload
-        self.iphone_last_event = dt_util.utcnow()
-        _LOGGER.info(
-            "iPhone presence webhook changed Smart Forward presence to %s",
-            status,
-        )
-        if self.startup_complete:
+        elif self.startup_complete:
             self.presence.observe(raw_state)
         self.hass.async_create_task(self.async_request_refresh())
 
@@ -213,8 +246,17 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self.hass.async_create_task(self.async_request_refresh())
 
     def _tracker_state(self) -> str | None:
+        webhook_events = []
+        if self.iphone_enabled and self.iphone_last_event is not None:
+            webhook_events.append((self.iphone_last_event, self.iphone_state))
+        if self.android_enabled and self.android_last_event is not None:
+            webhook_events.append((self.android_last_event, self.android_state))
+        if webhook_events:
+            return max(webhook_events, key=lambda event: event[0])[1]
         if self.iphone_enabled:
             return self.iphone_state
+        if self.android_enabled:
+            return self.android_state
         state = self.hass.states.get(self.tracker_entity)
         if state is None or state.state in ("unknown", "unavailable"):
             return None
@@ -343,6 +385,10 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "iphone_webhook_url": self.iphone_webhook_url,
             "iphone_state": self.iphone_state,
             "iphone_last_event": self.iphone_last_event,
+            "android_enabled": self.android_enabled,
+            "android_webhook_url": self.android_webhook_url,
+            "android_state": self.android_state,
+            "android_last_event": self.android_last_event,
             "vpn_ip_reachable": self.vpn_ip_reachable,
             "vpn_ip_error": self.vpn_ip_error,
             "vpn_ip_failed_checks": self._vpn_ip_failed_checks,

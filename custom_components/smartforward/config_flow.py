@@ -17,6 +17,8 @@ from .const import (
     CONF_TRACKER,
     CONF_IPHONE_ENABLED,
     CONF_IPHONE_WEBHOOK_ID,
+    CONF_ANDROID_ENABLED,
+    CONF_ANDROID_WEBHOOK_ID,
     DEFAULT_ARRIVAL_DELAY,
     DEFAULT_AWAY_DELAY,
     DEFAULT_MAX_ATTEMPTS,
@@ -52,6 +54,7 @@ class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             await self.async_set_unique_id(user_input[CONF_TARGET])
             self._abort_if_unique_id_configured()
             user_input.setdefault(CONF_IPHONE_WEBHOOK_ID, secrets.token_urlsafe(24))
+            user_input.setdefault(CONF_ANDROID_WEBHOOK_ID, secrets.token_urlsafe(24))
             return self.async_create_entry(title="Smart Forward", data=user_input)
 
         schema = vol.Schema(
@@ -66,6 +69,9 @@ class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 ),
                 vol.Required(
                     CONF_IPHONE_ENABLED, default=False
+                ): selector.BooleanSelector(),
+                vol.Required(
+                    CONF_ANDROID_ENABLED, default=False
                 ): selector.BooleanSelector(),
             }
         )
@@ -105,6 +111,18 @@ class SmartForwardOptionsFlow(config_entries.OptionsFlow):
                         CONF_IPHONE_WEBHOOK_ID: webhook_id,
                     },
                 )
+            if (
+                user_input.get(CONF_ANDROID_ENABLED)
+                and not self._entry.data.get(CONF_ANDROID_WEBHOOK_ID)
+            ):
+                webhook_id = secrets.token_urlsafe(24)
+                self.hass.config_entries.async_update_entry(
+                    self._entry,
+                    data={
+                        **self._entry.data,
+                        CONF_ANDROID_WEBHOOK_ID: webhook_id,
+                    },
+                )
             if vpn_ip:
                 try:
                     user_input[OPT_VPN_IP] = str(ipaddress.ip_address(vpn_ip))
@@ -136,6 +154,13 @@ class SmartForwardOptionsFlow(config_entries.OptionsFlow):
                     default=current.get(
                         CONF_IPHONE_ENABLED,
                         self._entry.data.get(CONF_IPHONE_ENABLED, False),
+                    ),
+                ): selector.BooleanSelector(),
+                vol.Required(
+                    CONF_ANDROID_ENABLED,
+                    default=current.get(
+                        CONF_ANDROID_ENABLED,
+                        self._entry.data.get(CONF_ANDROID_ENABLED, False),
                     ),
                 ): selector.BooleanSelector(),
                 vol.Required(

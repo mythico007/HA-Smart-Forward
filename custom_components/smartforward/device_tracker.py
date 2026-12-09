@@ -21,6 +21,8 @@ async def async_setup_entry(
         entities.append(SmartForwardVpnTracker(coordinator, entry))
     if coordinator.iphone_enabled:
         entities.append(SmartForwardIphoneTracker(coordinator, entry))
+    if coordinator.android_enabled:
+        entities.append(SmartForwardAndroidTracker(coordinator, entry))
     if entities:
         async_add_entities(entities)
 
@@ -80,3 +82,27 @@ class SmartForwardIphoneTracker(
     def available(self) -> bool:
         """Mark the tracker unknown until an iPhone event arrives."""
         return super().available and self.coordinator.iphone_state is not None
+
+
+class SmartForwardAndroidTracker(
+    CoordinatorEntity[SmartForwardCoordinator], ScannerEntity
+):
+    """Expose Android automation Wi-Fi presence to Home Assistant."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "android_tracker"
+
+    def __init__(self, coordinator: SmartForwardCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{entry.entry_id}_android_tracker"
+        self._attr_device_info = coordinator.device_info
+
+    @property
+    def is_connected(self) -> bool:
+        """Return whether Android reported it is home."""
+        return self.coordinator.android_state == "home"
+
+    @property
+    def available(self) -> bool:
+        """Mark the tracker unknown until an Android event arrives."""
+        return super().available and self.coordinator.android_state is not None

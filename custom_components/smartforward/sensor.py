@@ -38,6 +38,11 @@ async def async_setup_entry(
             else []
         )
         + (
+            [SmartForwardValueSensor(coordinator, entry, "android_webhook_url")]
+            if coordinator.android_enabled
+            else []
+        )
+        + (
             [SmartForwardValueSensor(coordinator, entry, "vpn_ip_error")]
             if coordinator.vpn_ip
             else []

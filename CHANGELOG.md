@@ -3,6 +3,12 @@
 Notable changes to Smart Forward are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.7] - 2026-12-09
+
+- Add separate private Android Wi-Fi webhook presence events.
+- Add an Android Wi-Fi device tracker and webhook URL sensor.
+- Support iPhone and Android together; the latest webhook event controls presence.
+
 ## [1.0.6] - 2026-12-09
 
 - Add private iPhone Wi-Fi webhook presence events for `home`, `away`, and `unknown`.

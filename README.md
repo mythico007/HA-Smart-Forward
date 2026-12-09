@@ -8,6 +8,7 @@ Smart Forward is a Home Assistant custom integration that controls an existing c
 
 - Select one `device_tracker` or `person` entity and one existing `switch` through the Home Assistant UI.
 - Optionally enable iPhone Wi-Fi presence. Smart Forward creates a private webhook for `home` and `away` shortcut events.
+- Optionally enable Android Wi-Fi presence. Smart Forward creates a separate private webhook for Tasker, MacroDroid, or other Android automation apps.
 - Debounce arrivals and departures independently. Unknown, unavailable, or changing tracker states do not trigger a switch operation.
 - Choose **Auto**, **Force On**, or **Force Off** at any time.
 - Optionally use the ICMP reachability of a fixed VPN IP as the Auto-mode signal instead of presence.
@@ -30,6 +31,19 @@ Create two iOS Shortcuts automations that run the **Get Contents of URL** action
 Configure the request URL as `https://<your-home-assistant>/api/webhook/<id>`. Add the `Content-Type: application/json` header and disable confirmation prompts for reliable automation. Use a remote-capable Home Assistant URL when the iPhone will trigger `away` outside the home network.
 
 The webhook accepts `home`, `present`, `away`, and `absent`. Unknown or malformed requests do not change presence. The iPhone tracker can be added to a Home Assistant person entity when desired.
+
+### Android Wi-Fi automation
+
+Enable **Use Android Wi-Fi automation** during setup or in **Configure**. Smart Forward creates a separate private webhook and Android Wi-Fi tracker.
+
+Configure two Android automation actions for joining and leaving the home Wi-Fi:
+
+- **Join:** HTTP `POST` to `https://<your-home-assistant>/api/webhook/<android-id>`
+- **Leave:** HTTP `POST` to the same URL
+- Body: `{"status":"home"}` when joining and `{"status":"away"}` when leaving
+- Content type: `application/json`
+
+The webhook accepts `home`, `present`, `away`, `absent`, and `unknown`. Use Tasker, MacroDroid, or a comparable app. When both iPhone and Android webhooks are enabled, the most recently received event controls Smart Forward.
 
 ## Installation
 

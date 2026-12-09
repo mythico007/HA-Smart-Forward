@@ -7,6 +7,7 @@
         "data": {
           "tracker_entity": "Presence source (device tracker or person)",
           "iphone_enabled": "Use iPhone Wi-Fi shortcut",
+          "android_enabled": "Use Android Wi-Fi automation",
           "target_entity": "Call-forwarding switch"
         }
       }
@@ -23,6 +24,7 @@
         "data": {
           "tracker_entity": "Presence source (device tracker or person)",
           "iphone_enabled": "Use iPhone Wi-Fi shortcut",
+          "android_enabled": "Use Android Wi-Fi automation",
           "arrival_delay": "Arrival confirmation delay (seconds)",
           "away_delay": "Absence confirmation delay (seconds)",
           "startup_grace": "Startup grace period (seconds)",
@@ -74,6 +76,9 @@
       },
       "iphone_tracker": {
         "name": "iPhone Wi-Fi presence"
+      },
+      "android_tracker": {
+        "name": "Android Wi-Fi presence"
       }
     },
     "sensor": {
@@ -97,6 +102,9 @@
       },
       "iphone_webhook_url": {
         "name": "iPhone shortcut webhook"
+      },
+      "android_webhook_url": {
+        "name": "Android automation webhook"
       },
       "vpn_ip_error": {
         "name": "VPN IP ping error"
