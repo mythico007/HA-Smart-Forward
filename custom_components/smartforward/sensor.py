@@ -33,6 +33,11 @@ async def async_setup_entry(
             SmartForwardValueSensor(coordinator, entry, "retry_count"),
         ]
         + (
+            [SmartForwardValueSensor(coordinator, entry, "iphone_webhook_url")]
+            if coordinator.iphone_enabled
+            else []
+        )
+        + (
             [SmartForwardValueSensor(coordinator, entry, "vpn_ip_error")]
             if coordinator.vpn_ip
             else []

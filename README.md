@@ -7,11 +7,29 @@ Smart Forward is a Home Assistant custom integration that controls an existing c
 ## Features
 
 - Select one `device_tracker` or `person` entity and one existing `switch` through the Home Assistant UI.
+- Optionally enable iPhone Wi-Fi presence. Smart Forward creates a private webhook for `home` and `away` shortcut events.
 - Debounce arrivals and departures independently. Unknown, unavailable, or changing tracker states do not trigger a switch operation.
 - Choose **Auto**, **Force On**, or **Force Off** at any time.
 - Optionally use the ICMP reachability of a fixed VPN IP as the Auto-mode signal instead of presence.
 - Verify switch changes, retry failures a configurable number of times, and periodically reconcile the desired and actual states.
 - Inspect presence, decisions, synchronization state, and diagnostic sensors.
+
+### iPhone Wi-Fi shortcuts
+
+Enable **Use iPhone Wi-Fi shortcut** during setup or in **Configure**. Smart Forward then creates:
+
+- A private `/api/webhook/<id>` endpoint.
+- An iPhone Wi-Fi presence device tracker.
+- A webhook URL sensor containing the relative endpoint.
+
+Create two iOS Shortcuts automations that run the **Get Contents of URL** action:
+
+- **Join the home Wi-Fi:** `POST` JSON `{"status":"home"}`
+- **Leave the home Wi-Fi:** `POST` JSON `{"status":"away"}`
+
+Configure the request URL as `https://<your-home-assistant>/api/webhook/<id>`. Add the `Content-Type: application/json` header and disable confirmation prompts for reliable automation. Use a remote-capable Home Assistant URL when the iPhone will trigger `away` outside the home network.
+
+The webhook accepts `home`, `present`, `away`, and `absent`. Unknown or malformed requests do not change presence. The iPhone tracker can be added to a Home Assistant person entity when desired.
 
 ## Installation
 
@@ -52,8 +70,8 @@ In Auto mode, an uncertain presence or VPN status means **Keep**: Smart Forward 
 
 | Option | Default | Allowed range |
 | --- | ---: | ---: |
-| Arrival confirmation delay | 45 seconds | 0–3,600 seconds, in 5-second steps |
-| Absence confirmation delay | 420 seconds | 0–7,200 seconds, in 5-second steps |
+| Arrival confirmation delay | 5 seconds | 0–3,600 seconds, in 5-second steps |
+| Absence confirmation delay | 120 seconds | 0–7,200 seconds, in 5-second steps |
 | Startup grace period | 60 seconds | 0–3,600 seconds, in 5-second steps |
 | Reconciliation interval | 900 seconds | 60–86,400 seconds, in 60-second steps |
 | Maximum synchronization attempts | 3 | 1–3 |

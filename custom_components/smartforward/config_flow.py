@@ -5,6 +5,7 @@ from __future__ import annotations
 import ipaddress
 from typing import Any
 
+import secrets
 import voluptuous as vol
 
 from homeassistant import config_entries
@@ -14,6 +15,8 @@ from homeassistant.helpers import selector
 from .const import (
     CONF_TARGET,
     CONF_TRACKER,
+    CONF_IPHONE_ENABLED,
+    CONF_IPHONE_WEBHOOK_ID,
     DEFAULT_ARRIVAL_DELAY,
     DEFAULT_AWAY_DELAY,
     DEFAULT_MAX_ATTEMPTS,
@@ -48,6 +51,7 @@ class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             await self.async_set_unique_id(user_input[CONF_TARGET])
             self._abort_if_unique_id_configured()
+            user_input.setdefault(CONF_IPHONE_WEBHOOK_ID, secrets.token_urlsafe(24))
             return self.async_create_entry(title="Smart Forward", data=user_input)
 
         schema = vol.Schema(
@@ -60,6 +64,9 @@ class SmartForwardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_TARGET): selector.EntitySelector(
                     selector.EntitySelectorConfig(domain="switch")
                 ),
+                vol.Required(
+                    CONF_IPHONE_ENABLED, default=False
+                ): selector.BooleanSelector(),
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema)
@@ -86,6 +93,18 @@ class SmartForwardOptionsFlow(config_entries.OptionsFlow):
         errors: dict[str, str] = {}
         if user_input is not None:
             vpn_ip = user_input.get(OPT_VPN_IP, "").strip()
+            if (
+                user_input.get(CONF_IPHONE_ENABLED)
+                and not self._entry.data.get(CONF_IPHONE_WEBHOOK_ID)
+            ):
+                webhook_id = secrets.token_urlsafe(24)
+                self.hass.config_entries.async_update_entry(
+                    self._entry,
+                    data={
+                        **self._entry.data,
+                        CONF_IPHONE_WEBHOOK_ID: webhook_id,
+                    },
+                )
             if vpn_ip:
                 try:
                     user_input[OPT_VPN_IP] = str(ipaddress.ip_address(vpn_ip))
@@ -112,6 +131,13 @@ class SmartForwardOptionsFlow(config_entries.OptionsFlow):
                         domain=["device_tracker", "person"]
                     )
                 ),
+                vol.Required(
+                    CONF_IPHONE_ENABLED,
+                    default=current.get(
+                        CONF_IPHONE_ENABLED,
+                        self._entry.data.get(CONF_IPHONE_ENABLED, False),
+                    ),
+                ): selector.BooleanSelector(),
                 vol.Required(
                     OPT_ARRIVAL_DELAY,
                     default=current.get(OPT_ARRIVAL_DELAY, DEFAULT_ARRIVAL_DELAY),

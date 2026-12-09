@@ -18,6 +18,8 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CONF_IPHONE_ENABLED,
+    CONF_IPHONE_WEBHOOK_ID,
     CONF_TARGET,
     CONF_TRACKER,
     DEFAULT_ARRIVAL_DELAY,
@@ -52,6 +54,14 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         self.entry = entry
+        self.iphone_enabled = entry.options.get(
+            CONF_IPHONE_ENABLED,
+            entry.data.get(CONF_IPHONE_ENABLED, False),
+        )
+        self.iphone_webhook_id = entry.data.get(CONF_IPHONE_WEBHOOK_ID, "")
+        self.iphone_state: str | None = None
+        self.iphone_last_event = None
+        self.iphone_last_payload: dict[str, Any] | None = None
         self.tracker_entity: str = entry.options.get(
             CONF_TRACKER, entry.data[CONF_TRACKER]
         )
@@ -115,6 +125,13 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Return the configured IP address."""
         return self._vpn_ip
 
+    @property
+    def iphone_webhook_url(self) -> str | None:
+        """Return the relative iPhone shortcut webhook URL."""
+        if not self.iphone_enabled or not self.iphone_webhook_id:
+            return None
+        return f"/api/webhook/{self.iphone_webhook_id}"
+
     async def _async_update_data(self) -> dict[str, Any]:
         """Evaluate the desired state and reconcile the target switch."""
         desired, reason = decide(
@@ -135,6 +152,38 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self.startup_complete:
             self.presence.observe(self._tracker_state())
         await self.async_request_refresh()
+
+    def async_iphone_presence(self, status: str, payload: dict[str, Any]) -> None:
+        """Apply a presence update received from an iPhone shortcut."""
+        if status == "unknown":
+            self.iphone_state = None
+            self.iphone_last_payload = payload
+            self.iphone_last_event = dt_util.utcnow()
+            _LOGGER.info("iPhone presence webhook marked presence unknown")
+            if self.startup_complete:
+                self.presence.observe(None)
+            self.hass.async_create_task(self.async_request_refresh())
+            return
+
+        raw_state = {
+            "home": "home",
+            "present": "home",
+            "away": "not_home",
+            "absent": "not_home",
+        }.get(status)
+        if raw_state is None:
+            return
+
+        self.iphone_state = raw_state
+        self.iphone_last_payload = payload
+        self.iphone_last_event = dt_util.utcnow()
+        _LOGGER.info(
+            "iPhone presence webhook changed Smart Forward presence to %s",
+            status,
+        )
+        if self.startup_complete:
+            self.presence.observe(raw_state)
+        self.hass.async_create_task(self.async_request_refresh())
 
     def async_startup_grace(self) -> None:
         """Begin the startup grace timer after entities have been set up."""
@@ -164,6 +213,8 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self.hass.async_create_task(self.async_request_refresh())
 
     def _tracker_state(self) -> str | None:
+        if self.iphone_enabled:
+            return self.iphone_state
         state = self.hass.states.get(self.tracker_entity)
         if state is None or state.state in ("unknown", "unavailable"):
             return None
@@ -288,6 +339,10 @@ class SmartForwardCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return {
             "presence_state": self.presence.state,
             "stable_presence": self.presence.stable_state,
+            "iphone_enabled": self.iphone_enabled,
+            "iphone_webhook_url": self.iphone_webhook_url,
+            "iphone_state": self.iphone_state,
+            "iphone_last_event": self.iphone_last_event,
             "vpn_ip_reachable": self.vpn_ip_reachable,
             "vpn_ip_error": self.vpn_ip_error,
             "vpn_ip_failed_checks": self._vpn_ip_failed_checks,

@@ -16,8 +16,13 @@ async def async_setup_entry(
 ) -> None:
     """Set up the VPN IP tracker when an address is configured."""
     coordinator: SmartForwardCoordinator = hass.data[DOMAIN][entry.entry_id]
+    entities = []
     if coordinator.vpn_ip:
-        async_add_entities([SmartForwardVpnTracker(coordinator, entry)])
+        entities.append(SmartForwardVpnTracker(coordinator, entry))
+    if coordinator.iphone_enabled:
+        entities.append(SmartForwardIphoneTracker(coordinator, entry))
+    if entities:
+        async_add_entities(entities)
 
 
 class SmartForwardVpnTracker(
@@ -51,3 +56,27 @@ class SmartForwardVpnTracker(
             super().available
             and self.coordinator.vpn_ip_reachable is not None
         )
+
+
+class SmartForwardIphoneTracker(
+    CoordinatorEntity[SmartForwardCoordinator], ScannerEntity
+):
+    """Expose iPhone shortcut Wi-Fi presence to Home Assistant."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "iphone_tracker"
+
+    def __init__(self, coordinator: SmartForwardCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = f"{entry.entry_id}_iphone_tracker"
+        self._attr_device_info = coordinator.device_info
+
+    @property
+    def is_connected(self) -> bool:
+        """Return whether the iPhone reported it is home."""
+        return self.coordinator.iphone_state == "home"
+
+    @property
+    def available(self) -> bool:
+        """Mark the tracker unknown until an iPhone event arrives."""
+        return super().available and self.coordinator.iphone_state is not None

@@ -6,6 +6,7 @@
         "description": "Wähle einen Geräte-Tracker oder eine Person-Entität als Präsenzquelle und den Switch der Rufumleitung.",
         "data": {
           "tracker_entity": "Präsenzquelle (Geräte-Tracker oder Person)",
+          "iphone_enabled": "iPhone-WLAN-Kurzbefehle verwenden",
           "target_entity": "Rufumleitungs-Switch"
         }
       }
@@ -21,6 +22,7 @@
         "description": "Wenn eine VPN-IP eingetragen ist, steuert sie Automatik: erreichbar schaltet die Rufumleitung ein, bestätigt nicht erreichbar schaltet sie aus. Home Assistant muss die Adresse erreichen können.",
         "data": {
           "tracker_entity": "Präsenzquelle (Geräte-Tracker oder Person)",
+          "iphone_enabled": "iPhone-WLAN-Kurzbefehle verwenden",
           "arrival_delay": "Verzögerung bei Ankunft (Sekunden)",
           "away_delay": "Verzögerung bei Abwesenheit (Sekunden)",
           "startup_grace": "Startverzögerung (Sekunden)",
@@ -69,6 +71,9 @@
     "device_tracker": {
       "vpn_ip_tracker": {
         "name": "VPN-IP-Tracker"
+      },
+      "iphone_tracker": {
+        "name": "iPhone-WLAN-Präsenz"
       }
     },
     "sensor": {
@@ -89,6 +94,9 @@
       },
       "retry_count": {
         "name": "Wiederholungszähler"
+      },
+      "iphone_webhook_url": {
+        "name": "iPhone-Kurzbefehls-WebHook"
       },
       "vpn_ip_error": {
         "name": "VPN-IP-Pingfehler"

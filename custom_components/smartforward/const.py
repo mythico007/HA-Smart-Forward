@@ -6,6 +6,8 @@ DOMAIN = "smartforward"
 
 CONF_TRACKER = "tracker_entity"
 CONF_TARGET = "target_entity"
+CONF_IPHONE_ENABLED = "iphone_enabled"
+CONF_IPHONE_WEBHOOK_ID = "iphone_webhook_id"
 
 OPT_ARRIVAL_DELAY = "arrival_delay"
 OPT_AWAY_DELAY = "away_delay"
@@ -17,8 +19,8 @@ OPT_VPN_POLL_INTERVAL = "vpn_poll_interval"
 OPT_VPN_FAILURE_THRESHOLD = "vpn_failure_threshold"
 OPT_MODE = "mode"
 
-DEFAULT_ARRIVAL_DELAY = 45
-DEFAULT_AWAY_DELAY = 420
+DEFAULT_ARRIVAL_DELAY = 5
+DEFAULT_AWAY_DELAY = 120
 DEFAULT_STARTUP_GRACE = 60
 DEFAULT_RECONCILE_INTERVAL = 900
 DEFAULT_MAX_ATTEMPTS = 3

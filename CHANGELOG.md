@@ -3,6 +3,12 @@
 Notable changes to Smart Forward are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.6] - 2026-12-09
+
+- Add private iPhone Wi-Fi webhook presence events for `home`, `away`, and `unknown`.
+- Add an iPhone Wi-Fi device tracker entity and webhook URL sensor.
+- Set faster default arrival and absence confirmation delays.
+
 ## [1.0.5] - 2026-12-06
 
 - Update the HACS repository display name to `Smart Forward`.

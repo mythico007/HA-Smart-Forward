@@ -6,6 +6,7 @@
         "description": "Choose a device tracker or person entity for presence and the call-forwarding switch.",
         "data": {
           "tracker_entity": "Presence source (device tracker or person)",
+          "iphone_enabled": "Use iPhone Wi-Fi shortcut",
           "target_entity": "Call-forwarding switch"
         }
       }
@@ -21,6 +22,7 @@
         "description": "When a VPN IP is configured, it controls Auto: reachable turns call forwarding on, confirmed unreachable turns it off. Home Assistant must be able to reach the address.",
         "data": {
           "tracker_entity": "Presence source (device tracker or person)",
+          "iphone_enabled": "Use iPhone Wi-Fi shortcut",
           "arrival_delay": "Arrival confirmation delay (seconds)",
           "away_delay": "Absence confirmation delay (seconds)",
           "startup_grace": "Startup grace period (seconds)",
@@ -69,6 +71,9 @@
     "device_tracker": {
       "vpn_ip_tracker": {
         "name": "VPN IP tracker"
+      },
+      "iphone_tracker": {
+        "name": "iPhone Wi-Fi presence"
       }
     },
     "sensor": {
@@ -89,6 +94,9 @@
       },
       "retry_count": {
         "name": "Retry count"
+      },
+      "iphone_webhook_url": {
+        "name": "iPhone shortcut webhook"
       },
       "vpn_ip_error": {
         "name": "VPN IP ping error"
